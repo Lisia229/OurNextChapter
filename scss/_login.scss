@@ -44,6 +44,21 @@ body:has(#gate:not([hidden])) {
         padding: 12px;
         background: #fff;
     }
+    .remember {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 32px;
+        margin: -4px 0;
+        input {
+            width: 18px;
+            height: 18px;
+            min-height: 0;
+            padding: 0;
+            margin: 0;
+            accent-color: var(--red);
+        }
+    }
     .primary {
         margin-top: 6px;
         min-height: 48px;

@@ -44,7 +44,13 @@
     };
     async function logout(message) {
         lock(message);
-        await client.auth.signOut({ scope: "local" }).catch(() => {});
+        login.inert = true;
+        try {
+            await client.auth.signOut({ scope: "local" });
+        } finally {
+            window.clearChapterSession();
+            login.inert = false;
+        }
     }
     $("#logout").onclick = () => {
         if (dirty && !confirm("還有未同步的變更，登出後會遺失。確定登出？"))
@@ -61,9 +67,11 @@
         if (!currentUser || busy || dialog.open || (dirty && !force)) return;
         const token = epoch;
         busy = true;
+        let resultUnauthorized = false;
         try {
             const result = await read("revision");
             if (token !== epoch) return;
+            resultUnauthorized = result.status === 401;
             if (result.error) throw result.error;
             if (!result.data) return logout("此帳號尚未獲得存取權。");
             if (result.data.revision !== revision || force) {
@@ -83,7 +91,12 @@
             updateStatus("已同步");
         } catch {
             if (token !== epoch) return;
-            if (workspace.hidden) return logout("無法讀取手帳，請稍後再試。");
+            if (workspace.hidden) {
+                if (resultUnauthorized)
+                    return logout("登入已逾時，請重新登入。");
+                showMessage("暫時無法載入手帳，請檢查網路後重新整理。");
+                return;
+            }
             updateStatus("連線中斷，請重新載入雲端資料", false, true);
         } finally {
             if (token === epoch) busy = false;
@@ -145,6 +158,7 @@
     const toggle = $("#signup");
     toggle.onclick = () => {
         registering = !registering;
+        login.elements.remember.closest("label").hidden = registering;
         login.elements.password.value = "";
         login.elements.password.autocomplete = registering
             ? "new-password"
@@ -191,6 +205,7 @@
                 );
                 return;
             }
+            window.chooseSessionStore(login.elements.remember.checked);
             const { data: auth, error } =
                 await client.auth.signInWithPassword(credentials);
             if (error || !auth.session) {
@@ -206,4 +221,24 @@
             submit.disabled = toggle.disabled = false;
         }
     };
+
+    async function restoreLogin() {
+        if (new URL(location.href).searchParams.has("code") || location.hash)
+            return;
+        login.inert = true;
+        try {
+            const {
+                data: { session },
+            } = await client.auth.getSession();
+            if (!session) return;
+            showMessage("正在載入手帳…");
+            currentUser = session.user.id;
+            await refresh(true);
+        } catch {
+            showMessage("無法恢復登入，請重新登入。");
+        } finally {
+            login.inert = false;
+        }
+    }
+    restoreLogin();
 })();

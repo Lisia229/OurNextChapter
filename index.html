@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#fcfaf6" />
     <title>Lisia &amp; Zachary｜Our Next Chapter</title>
-    <link rel="stylesheet" href="style.css?v=539bcc1" />
+    <link rel="stylesheet" href="style.css?v=remember-1" />
     <section id="gate">
         <div class="invitation">
             <div class="landscape"></div>
@@ -34,6 +34,10 @@
                             required
                             placeholder="輸入你的密碼"
                     /></label>
+                    <label class="remember">
+                        <input type="checkbox" name="remember" />
+                        在這台裝置上記住我
+                    </label>
                     <button class="primary" type="submit">登入備婚手帳</button>
                     <small role="status" id="feedback"
                         >僅限受邀的兩位新人使用</small
@@ -84,8 +88,8 @@
         <div id="toast" role="status"></div>
     </div>
     <script src="config.js"></script>
-    <script src="supabase-client.js?v=2"></script>
+    <script src="supabase-client.js?v=3"></script>
     <script src="app.js?v=guest-groups-1"></script>
-    <script src="cloud.js"></script>
+    <script src="cloud.js?v=remember-1"></script>
     <script src="recovery.js"></script>
 </html>

@@ -5,9 +5,33 @@ if (
     /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url) &&
     publishableKey.startsWith("sb_publishable_")
 ) {
+    const sessionKey = "our-next-chapter-auth";
+    let store;
+    try {
+        store = sessionStorage.getItem(sessionKey)
+            ? sessionStorage
+            : localStorage.getItem(sessionKey)
+              ? localStorage
+              : sessionStorage;
+    } catch {
+        store = null;
+    }
+    window.chooseSessionStore = (remember) => {
+        if (!store) return;
+        store = remember ? localStorage : sessionStorage;
+    };
+    window.clearChapterSession = () => {
+        store?.removeItem(sessionKey);
+    };
     window.chapterClient = createClient(url, publishableKey, {
         auth: {
-            persistSession: false,
+            storageKey: sessionKey,
+            persistSession: Boolean(store),
+            storage: {
+                getItem: (key) => store?.getItem(key) ?? null,
+                setItem: (key, value) => store?.setItem(key, value),
+                removeItem: (key) => store?.removeItem(key),
+            },
             detectSessionInUrl: false,
             autoRefreshToken: true,
         },
@@ -21,7 +45,7 @@ if (
         },
     });
 
-    // Only the PKCE verifier survives an email round trip. Sessions stay in memory.
+    // Keep password recovery sessions separate and in memory.
     window.createRecoveryClient = () => {
         const memory = new Map();
         return createClient(url, publishableKey, {
