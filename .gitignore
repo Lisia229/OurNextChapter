@@ -1,2 +1,6 @@
 wedding-*.json
 .DS_Store
+node_modules/
+private.html
+*.ics
+dist/

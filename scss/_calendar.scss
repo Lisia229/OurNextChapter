@@ -1,0 +1,45 @@
+aside {
+    gap: 8px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    row-gap: 6px;
+    margin: 20px 0 16px;
+}
+.grid button {
+    position: relative;
+    margin: auto;
+    font: 15px Georgia;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+}
+.grid button:hover {
+    background: #f6e7e0;
+    color: var(--red);
+}
+.today,
+.primary {
+    background: var(--red);
+    color: white;
+}
+.dot:after,
+.wed:after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    background: #c47d69;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+.wed:after {
+    content: "♥";
+    background: none;
+    color: var(--red);
+    right: 2px;
+    top: 0;
+    font-size: 10px;
+}

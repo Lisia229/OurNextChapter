@@ -1,0 +1,144 @@
+h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 600;
+}
+.panel > .line:first-child {
+    margin-bottom: 12px;
+}
+.line button,
+aside {
+    font-size: 14px;
+    font-weight: 400;
+}
+.row {
+    width: 100%;
+    gap: 14px;
+    min-height: 59px;
+    border-bottom: 1px solid var(--line);
+    padding: 7px 0;
+    text-align: left;
+}
+.row span,
+.item span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+.row span small {
+    display: block;
+}
+.item {
+    flex: 1;
+    text-align: left;
+    padding: 8px 0;
+    gap: 18px;
+    min-width: 0;
+}
+.box {
+    border: 1.5px solid #cfc9be;
+    border-radius: 50%;
+    width: 21px;
+    height: 21px;
+    padding: 0;
+}
+.done .box {
+    background: #849474;
+    color: white;
+}
+.done span {
+    text-decoration: line-through;
+    color: #999;
+}
+mark {
+    color: #82704a;
+    background: #faf3e5;
+    font-size: 12px;
+    border-radius: 7px;
+    padding: 3px 10px;
+    max-width: 24%;
+    overflow-wrap: anywhere;
+}
+.row:nth-child(3n) mark {
+    color: #68785f;
+    background: #eef3e9;
+}
+.row:nth-child(3n + 1) mark {
+    color: #a05e52;
+    background: #fbefeb;
+}
+.add {
+    color: var(--red);
+    margin-top: 14px;
+    padding-left: 0;
+}
+footer {
+    text-align: center;
+    padding: 12px 0 28px;
+}
+.heading {
+    margin: 32px 0 20px;
+}
+.heading h2 {
+    font-size: 26px;
+}
+.primary {
+    padding: 11px 20px;
+    border-radius: 12px;
+}
+.primary:hover {
+    color: white;
+}
+dialog {
+    width: min(440px, 94%);
+    color: inherit;
+}
+dialog::backdrop {
+    background: #35281766;
+    backdrop-filter: blur(4px);
+}
+form {
+    display: grid;
+    gap: 14px;
+}
+input:not([hidden]),
+select {
+    display: block;
+    width: 100%;
+    border: 1px solid #ded8d0;
+    border-radius: 10px;
+    padding: 10px;
+    background: white;
+    min-width: 0;
+    font-size: 16px;
+}
+label {
+    font-size: 14px;
+    cursor: pointer;
+}
+label input,
+label select {
+    margin-top: 4px;
+}
+.inline input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+.search {
+    margin: 18px 0;
+}
+.search select {
+    max-width: 120px;
+}
+p {
+    color: #79685a;
+}
+#toast:not(:empty) {
+    position: fixed;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+}

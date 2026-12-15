@@ -1,0 +1,11 @@
+{
+    "name": "our-next-chapter",
+    "private": true,
+    "scripts": {
+        "build": "sass --no-source-map scss/main.scss style.css",
+        "watch": "sass --watch --no-source-map scss/main.scss:style.css"
+    },
+    "devDependencies": {
+        "sass": "1.89.2"
+    }
+}

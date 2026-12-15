@@ -1,0 +1,56 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --red: #984f46;
+    --ink: #403832;
+    --line: #eee8e0;
+    --muted: #837970;
+}
+body {
+    margin: 0;
+    background: #faf9f5;
+    color: var(--ink);
+    font:
+        15px/1.55 "PingFang TC",
+        "Microsoft JhengHei",
+        sans-serif;
+}
+button,
+input,
+select {
+    color: inherit;
+    font: inherit;
+}
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px;
+    transition: 0.2s;
+}
+button:hover,
+.red {
+    color: var(--red);
+}
+button:hover {
+    filter: brightness(0.95);
+}
+svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    flex: none;
+}
+.wrap {
+    width: min(1160px, 92%);
+    margin: auto;
+}
