@@ -133,7 +133,30 @@ const types = {
 const statuses = ["已確認", "待回覆", "不出席", "待核對"],
     categories = ["婚宴場地", "新娘秘書", "宴客婚攝", "婚紗", "喜餅", "其他"];
 
-const groups = Array.from({ length: 13 }, (_, i) => "群組" + (i + 1));
+function groupPicker(current) {
+    const presets = [
+        ...new Set(
+            data.guestGroupOptions ??
+                window.privatePlan?.guestGroupOptions ??
+                [],
+        ),
+    ];
+    const existing = [...new Set(data.guests.map((g) => g.group))].filter(
+        (g) => !presets.includes(g),
+    );
+    const section = (label, names) =>
+        names.length
+            ? `<optgroup label="${label}">${names.map((name) => `<option value="${esc(name)}" ${name === current ? "selected" : ""}>${esc(name)}</option>`).join("")}</optgroup>`
+            : "";
+    return `<div><label>親友群組
+        <select name="group" required>
+            <option value="" disabled ${current ? "" : "selected"}>請選擇親友群組</option>
+            ${section("預設群組", presets)}
+            ${section("其他現有群組", existing)}
+        </select></label>
+        <label hidden>自訂親友群組<input name="customGroup" maxlength="500" disabled required></label>
+        <button type="button" class="red" id="customGroupToggle">＋ 自訂群組</button></div>`;
+}
 const initial = () =>
     window.privatePlan
         ? structuredClone(window.privatePlan)
@@ -600,6 +623,14 @@ function validate(d) {
         if (!v) throw Error(msg);
     };
     requireValue(d.version === 2);
+    if (d.guestGroupOptions !== undefined) {
+        requireValue(
+            Array.isArray(d.guestGroupOptions) &&
+                d.guestGroupOptions.every(
+                    (g) => typeof g === "string" && g.trim().length > 0,
+                ),
+        );
+    }
     for (const [p, defs] of Object.entries(schema)) {
         const items = p === "settings" ? [d] : d[p];
         requireValue(Array.isArray(items));
@@ -678,12 +709,13 @@ function edit(p, i, date) {
         category: p === "tasks" ? "其他" : categories[0],
         owner: "一起",
         status: p === "guests" ? "待回覆" : undefined,
-        group: groups[0],
+        group: "",
     };
     const defs = fields()[p];
     const inputs = Object.entries(defs)
         .map(([k, [label, type]]) => {
             const v = r[k] ?? (type === "number" ? 0 : "");
+            if (type === "group") return groupPicker(v);
             const options = Array.isArray(type);
             const inputType = ["number", "positive", "amount"].includes(type)
                 ? "number"
@@ -701,7 +733,7 @@ function edit(p, i, date) {
                       )
                       .join("") +
                   "</select>"
-                : `<input name="${k}" type="${inputType}" value="${esc(v)}" ${type === "group" ? 'list="groups"' : ""} ${["amount", "optional"].includes(type) ? "" : "required"} ${inputType === "number" ? 'min="' + (type === "positive" ? 1 : 0) + '" max="999999999"' : inputType === "text" ? 'maxlength="500"' : 'min="1900-01-01' + (type === "date" ? "" : "T00:00") + '"'}>`;
+                : `<input name="${k}" type="${inputType}" value="${esc(v)}" ${["amount", "optional"].includes(type) ? "" : "required"} ${inputType === "number" ? 'min="' + (type === "positive" ? 1 : 0) + '" max="999999999"' : inputType === "text" ? 'maxlength="500"' : 'min="1900-01-01' + (type === "date" ? "" : "T00:00") + '"'}>`;
             return "<label>" + label + control + "</label>";
         })
         .join("");
@@ -721,7 +753,13 @@ function edit(p, i, date) {
             const entry = settings ? next : old ? next[p][i] : {};
             const values = new FormData(form);
             for (const [k, [, type]] of Object.entries(defs)) {
-                const val = (values.get(k) || "").trim();
+                const val = (
+                    values.get(
+                        type === "group" && values.has("customGroup")
+                            ? "customGroup"
+                            : k,
+                    ) || ""
+                ).trim();
                 entry[k] =
                     val && ["number", "amount", "positive"].includes(type)
                         ? Number(val)
@@ -756,17 +794,16 @@ function edit(p, i, date) {
         },
     );
     if (p === "guests") {
-        const available = [
-            ...new Set([...groups, ...data.guests.map((g) => g.group)]),
-        ];
-        form.insertAdjacentHTML(
-            "beforeend",
-            '<datalist id="groups">' +
-                available
-                    .map((g) => '<option value="' + esc(g) + '"></option>')
-                    .join("") +
-                "</datalist>",
-        );
+        const select = form.elements.group;
+        const custom = form.elements.customGroup;
+        const toggle = $("#customGroupToggle");
+        toggle.onclick = () => {
+            const typing = custom.disabled;
+            custom.disabled = custom.parentElement.hidden = !typing;
+            select.disabled = select.parentElement.hidden = typing;
+            toggle.textContent = typing ? "從清單選擇" : "＋ 自訂群組";
+            (typing ? custom : select).focus();
+        };
         const sync = () =>
             (form.elements.table.disabled =
                 form.elements.status.value !== "已確認");
@@ -913,6 +950,7 @@ document.addEventListener("click", (e) => {
                                 " 筆待辦等完整備份覆蓋目前所有資料，確定還原？",
                         )
                     ) {
+                        restored.guestGroupOptions ??= data.guestGroupOptions;
                         data = restored;
                         query = filter = "";
                         dialog.close();
