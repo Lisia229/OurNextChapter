@@ -881,3 +881,94 @@ select {
     padding: 26px 30px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+
+body:has(#gate:not([hidden])) {
+  padding: 0;
+}
+
+#gate {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 20px 14px;
+  background: radial-gradient(ellipse at 70% 15%, #f2e3cf 0%, transparent 55%), #faf7f1;
+}
+#gate .invitation {
+  width: min(100%, 430px);
+  background: #fffefa;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 20px 65px rgba(117, 77, 49, 0.1019607843);
+}
+#gate .landscape {
+  background: url(lake.jpg) right center/cover;
+  height: clamp(120px, 23svh, 215px);
+}
+#gate .login-body {
+  padding: 28px clamp(20px, 6vw, 42px) 32px;
+}
+#gate .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.8px;
+}
+#gate h1 {
+  font-size: clamp(31px, 8.7vw, 44px);
+  max-width: 100%;
+  margin: 14px 0 6px;
+}
+#gate p {
+  margin: 0 0 24px;
+  letter-spacing: 1.4px;
+  font-size: 14px;
+}
+#gate input {
+  padding: 12px;
+  background: #fff;
+}
+#gate .primary {
+  margin-top: 6px;
+  min-height: 48px;
+}
+#gate small {
+  text-align: center;
+  min-height: 22px;
+}
+#gate button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (min-width: 768px) {
+  #gate .invitation {
+    display: grid;
+    width: min(94%, 950px);
+    grid-template-columns: 1.08fr 1fr;
+  }
+  #gate .landscape {
+    height: 100%;
+    background-position: 82% center;
+  }
+  #gate .login-body {
+    padding: 64px 9%;
+  }
+  #gate h1 {
+    font-size: clamp(36px, 4.5vw, 50px);
+  }
+}
+
+.account {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  background: #f4ecdf;
+  padding: 4px 12px;
+  gap: 8px;
+}
+.account button {
+  color: var(--red);
+  text-decoration: underline;
+}

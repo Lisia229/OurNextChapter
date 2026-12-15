@@ -2,10 +2,16 @@
     "name": "our-next-chapter",
     "private": true,
     "scripts": {
-        "build": "sass --no-source-map scss/main.scss style.css",
-        "watch": "sass --watch --no-source-map scss/main.scss:style.css"
+        "build": "sass --no-source-map scss/main.scss style.css && esbuild client.js --bundle --minify --platform=browser --outfile=supabase-client.js",
+        "watch": "sass --watch --no-source-map scss/main.scss:style.css",
+        "test": "node tests/permissions.mjs"
     },
     "devDependencies": {
+        "@electric-sql/pglite": "^0.3.14",
+        "esbuild": "^0.25.12",
         "sass": "1.89.2"
+    },
+    "dependencies": {
+        "@supabase/supabase-js": "^2.89.0"
     }
 }

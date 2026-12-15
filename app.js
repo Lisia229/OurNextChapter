@@ -44,6 +44,11 @@ function notify(msg) {
     timer = setTimeout(() => ($("#toast").textContent = ""), 3200);
 }
 function save() {
+    if ($("#workspace")) {
+        render();
+        window.savePlan();
+        return;
+    }
     try {
         localStorage.setItem(key, JSON.stringify(data));
     } catch {
@@ -81,7 +86,7 @@ function calendar() {
  )}</div><small><em></em>待辦事項　<span class="red">♥</span> 登記或婚宴</small></section>`;
 }
 const dialog = $("dialog"),
-    form = $("form");
+    form = $("dialog form");
 function modal(title, body, submit) {
     form.innerHTML =
         `<div class="line"><h2>${esc(title)}</h2>${btn("close", icon("close"), "", "關閉")}</div>${body}<div role="alert" class="red"></div>` +
@@ -581,7 +586,10 @@ function render() {
                 shortcuts() +
                 btn("settings", "婚禮設定與備份", "primary")
               : management(s)) +
-        "<footer>僅儲存於此瀏覽器，換裝置前請備份。" +
+        "<footer>" +
+        ($("#workspace")
+            ? "兩人共用 · 備份含私人資料，請妥善保管。"
+            : "僅儲存於此瀏覽器，換裝置前請備份。") +
         btn("export", "匯出完整備份", "red") +
         btn("import", "還原備份", "red") +
         "</footer>";
@@ -804,8 +812,15 @@ function reminder() {
 }
 document.addEventListener("click", (e) => {
     const action = e.target.closest("button")?.dataset.act;
-    if (!action) return;
+    if (!action || $("#workspace")?.hidden) return;
     const [cmd, p, i, date] = action.split(":");
+    if (
+        window.syncBlocked &&
+        ["toggle", "edit", "settings", "delete", "import"].includes(cmd)
+    ) {
+        notify("請先處理上方的同步狀態");
+        return;
+    }
     switch (cmd) {
         case "go":
             page = p;
@@ -873,6 +888,7 @@ document.addEventListener("click", (e) => {
             );
             break;
         case "import": {
+            const current = data;
             const input = document.createElement("input");
             input.type = "file";
             input.accept = ".json";
@@ -882,6 +898,12 @@ document.addEventListener("click", (e) => {
                     const restored = validate(
                         JSON.parse(await input.files[0].text()),
                     );
+                    if (
+                        data !== current ||
+                        $("#workspace")?.hidden ||
+                        window.syncBlocked
+                    )
+                        return alert("資料已變更，請重新選擇備份");
                     if (
                         confirm(
                             "將以 " +
@@ -913,10 +935,12 @@ document.addEventListener("input", (e) => {
         $("#list").innerHTML = list();
     }
 });
-try {
-    const stored = localStorage.getItem(key);
-    if (stored) data = validate(JSON.parse(stored));
-} catch {
-    alert("無法載入儲存資料，請先檢查瀏覽器設定或還原備份。");
+if (!$("#workspace")) {
+    try {
+        const stored = localStorage.getItem(key);
+        if (stored) data = validate(JSON.parse(stored));
+    } catch {
+        alert("無法載入儲存資料，請先檢查瀏覽器設定或還原備份。");
+    }
+    render();
 }
-render();

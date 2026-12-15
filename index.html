@@ -5,9 +5,55 @@
     <meta name="theme-color" content="#fcfaf6" />
     <title>Lisia &amp; Zachary｜Our Next Chapter</title>
     <link rel="stylesheet" href="style.css" />
-    <header><div class="wrap" id="top"></div></header>
-    <main class="wrap"></main>
-    <dialog><form></form></dialog>
-    <div id="toast" role="status"></div>
+    <section id="gate">
+        <div class="invitation">
+            <div class="landscape"></div>
+            <div class="login-body">
+                <div class="eyebrow">OUR NEXT CHAPTER</div>
+                <h1>Lisia <span>&amp;</span> Zachary</h1>
+                <p>一起寫下我們的婚禮日記</p>
+                <form id="login">
+                    <label
+                        >電子信箱<input
+                            type="email"
+                            name="email"
+                            autocomplete="username"
+                            required
+                            placeholder="you@example.com"
+                    /></label>
+                    <label
+                        >密碼<input
+                            type="password"
+                            name="password"
+                            autocomplete="current-password"
+                            required
+                            placeholder="輸入你的密碼"
+                    /></label>
+                    <button class="primary" type="submit">登入備婚手帳</button>
+                    <small role="status" id="feedback"
+                        >僅限受邀的兩位新人使用</small
+                    >
+                    <button type="button" id="signup" class="red">
+                        第一次使用？建立帳號
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <div id="workspace" hidden>
+        <div class="account">
+            <span id="sync" role="status"></span
+            ><button id="retry" hidden>重試</button
+            ><button id="reload" hidden>載入新版</button
+            ><button id="logout">登出</button>
+        </div>
+        <header><div class="wrap" id="top"></div></header>
+        <main class="wrap"></main>
+        <dialog><form></form></dialog>
+        <div id="toast" role="status"></div>
+    </div>
+    <script src="config.js"></script>
+    <script src="supabase-client.js"></script>
     <script src="app.js"></script>
+    <script src="cloud.js"></script>
 </html>
