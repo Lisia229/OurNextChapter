@@ -20,4 +20,33 @@ if (
                 }),
         },
     });
+
+    // Only the PKCE verifier survives an email round trip. Sessions stay in memory.
+    window.createRecoveryClient = () => {
+        const memory = new Map();
+        return createClient(url, publishableKey, {
+            auth: {
+                storageKey: "onc-recovery",
+                detectSessionInUrl: false,
+                autoRefreshToken: false,
+                flowType: "pkce",
+                storage: {
+                    getItem: (k) =>
+                        k.endsWith("-code-verifier")
+                            ? localStorage.getItem(k)
+                            : (memory.get(k) ?? null),
+                    setItem: (k, v) => {
+                        if (k.endsWith("-code-verifier"))
+                            localStorage.setItem(k, v);
+                        else memory.set(k, v);
+                    },
+                    removeItem: (k) => {
+                        if (k.endsWith("-code-verifier"))
+                            localStorage.removeItem(k);
+                        else memory.delete(k);
+                    },
+                },
+            },
+        });
+    };
 }

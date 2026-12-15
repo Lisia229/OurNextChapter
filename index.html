@@ -1,10 +1,15 @@
 <!doctype html>
 <html lang="zh-Hant">
     <meta charset="utf-8" />
+    <meta
+        http-equiv="Content-Security-Policy"
+        content="form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#fcfaf6" />
     <title>Lisia &amp; Zachary｜Our Next Chapter</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=539bcc1" />
     <section id="gate">
         <div class="invitation">
             <div class="landscape"></div>
@@ -12,7 +17,7 @@
                 <div class="eyebrow">OUR NEXT CHAPTER</div>
                 <h1>Lisia <span>&amp;</span> Zachary</h1>
                 <p>一起寫下我們的婚禮日記</p>
-                <form id="login">
+                <form id="login" method="post">
                     <label
                         >電子信箱<input
                             type="email"
@@ -33,9 +38,35 @@
                     <small role="status" id="feedback"
                         >僅限受邀的兩位新人使用</small
                     >
-                    <button type="button" id="signup" class="red">
+                    <button type="button" id="forgot" class="red">
+                        忘記密碼？</button
+                    ><button type="button" id="signup" class="red">
                         第一次使用？建立帳號
                     </button>
+                </form>
+                <form id="reset" method="post" hidden>
+                    <small id="resetEmail"></small>
+                    <label
+                        >新密碼<input
+                            type="password"
+                            name="password"
+                            required
+                            minlength="10"
+                            autocomplete="new-password"
+                    /></label>
+                    <label
+                        >再次確認新密碼<input
+                            type="password"
+                            name="repeat"
+                            required
+                            minlength="10"
+                            autocomplete="new-password"
+                    /></label>
+                    <button class="primary" type="submit">儲存新密碼</button>
+                    <small role="status" id="resetMessage"
+                        >至少 10
+                        個字元。使用同一帳號的其他服務也會改用新密碼。</small
+                    >
                 </form>
             </div>
         </div>
@@ -53,7 +84,8 @@
         <div id="toast" role="status"></div>
     </div>
     <script src="config.js"></script>
-    <script src="supabase-client.js"></script>
-    <script src="app.js"></script>
+    <script src="supabase-client.js?v=2"></script>
+    <script src="app.js?v=539bcc1"></script>
     <script src="cloud.js"></script>
+    <script src="recovery.js"></script>
 </html>
