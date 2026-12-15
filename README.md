@@ -16,4 +16,4 @@
 
 新環境在 Supabase 執行一次 supabase/schema.sql。管理者透過 SQL 編輯器將兩筆小寫信箱寫入 chapter_private.partners 的 slot 1、2。保持 Email 驗證啟用，將網站網址加入可接受的驗證跳轉網址。請勿將 chapter_private 加入公開 API。僅使用 Supabase 公開網址及 publishable key 設定 config.js。首次登入可匯入備份或設定婚禮。
 
-靜態網站需 index.html、style.css、lake.jpg、config.js、supabase-client.js、app.js、cloud.js、recovery.js。不要直接發布含私人檔案的工作目錄。
+靜態網站需 index.html、style.css、ajisai.jpg、config.js、supabase-client.js、app.js、cloud.js、recovery.js。不要直接發布含私人檔案的工作目錄。

@@ -4,15 +4,15 @@
 }
 
 :root {
-  --red: #984f46;
-  --ink: #403832;
-  --line: #eee8e0;
-  --muted: #837970;
+  --accent: #276b92;
+  --ink: #29465c;
+  --line: #dfeef6;
+  --muted: #607a8c;
 }
 
 body {
   margin: 0;
-  background: #faf9f5;
+  background: #f7fbfe;
   color: var(--ink);
   font: 15px/1.55 "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
@@ -37,8 +37,8 @@ button {
 }
 
 button:hover,
-.red {
-  color: var(--red);
+.accent {
+  color: var(--accent);
 }
 
 button:hover {
@@ -61,8 +61,31 @@ svg {
   margin: auto;
 }
 
+:root {
+  --mincho: "Yu Mincho", "Hiragino Mincho ProN", "Songti TC", "Noto Serif TC", serif;
+}
+
+body {
+  letter-spacing: 0.025em;
+}
+
+h2 {
+  font-family: var(--mincho);
+  letter-spacing: 0.08em;
+}
+
+.warning,
+button[data-act^="delete:"] {
+  color: #ac504c;
+}
+
+:focus-visible {
+  outline: 2px solid #4285b4;
+  outline-offset: 3px;
+}
+
 header {
-  background: #fffefa;
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
 }
 
@@ -86,9 +109,9 @@ aside,
 
 .brand {
   font: 25px Georgia, serif;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.02em;
   padding: 0;
-  color: #733d35;
+  color: #295a79;
   gap: 12px;
 }
 
@@ -106,13 +129,13 @@ nav {
 
 nav button {
   height: 100%;
-  color: #716960;
+  color: #516d80;
   border-bottom: 3px solid transparent;
   padding: 3px 4px 0;
 }
 
 .active {
-  color: var(--red);
+  color: var(--accent);
   border-color: currentColor;
   font-weight: 600;
 }
@@ -128,8 +151,8 @@ i,
 }
 
 .avatar {
-  background: #f2e1da;
-  color: #85493f;
+  background: #e6f4fc;
+  color: #376c92;
   font: italic 14px Georgia;
   width: 44px;
   height: 44px;
@@ -137,18 +160,18 @@ i,
 
 .hero {
   margin: 30px 0 22px;
-  background: linear-gradient(90deg, rgba(255, 247, 234, 0.9215686275) 0%, rgba(255, 247, 234, 0.8509803922) 26%, rgba(255, 247, 234, 0.0941176471) 58%), url(lake.jpg) center 49%/cover;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9215686275) 0%, rgba(255, 255, 255, 0.8509803922) 26%, rgba(255, 255, 255, 0.0941176471) 58%), url(ajisai.jpg) center 49%/cover;
   border-radius: 24px;
   position: relative;
   padding: 36px 5%;
-  box-shadow: inset 0 0 0 1px rgba(158, 105, 58, 0.0666666667);
+  box-shadow: inset 0 0 0 1px rgba(98, 154, 194, 0.1254901961);
 }
 
 .round {
   position: absolute;
   right: 20px;
   top: 20px;
-  background: rgba(255, 253, 245, 0.862745098);
+  background: rgba(255, 255, 255, 0.9019607843);
   width: 36px;
   height: 36px;
 }
@@ -158,7 +181,7 @@ i,
 .count svg,
 .line > svg,
 aside svg,
-.red svg {
+.accent svg {
   width: 17px;
   height: 17px;
 }
@@ -166,7 +189,7 @@ aside svg,
 .eyebrow {
   letter-spacing: 3.6px;
   font: 600 12px Georgia;
-  color: var(--red);
+  color: var(--accent);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -175,13 +198,13 @@ aside svg,
 .eyebrow:after {
   content: "";
   width: 42px;
-  border-top: 1px solid #c09277;
+  border-top: 1px solid #93c6e4;
 }
 
 h1 {
   font: normal clamp(40px, 5vw, 68px)/1.08 Georgia, serif;
-  letter-spacing: -2px;
-  color: #54392b;
+  letter-spacing: -0.035em;
+  color: #224862;
   margin: 10px 0 14px;
   max-width: 65%;
   overflow-wrap: anywhere;
@@ -189,7 +212,7 @@ h1 {
 
 h1 span {
   font-style: italic;
-  color: #a86550;
+  color: #639ec4;
   font-size: 0.82em;
 }
 
@@ -211,9 +234,9 @@ h1 span {
 dialog {
   border: 1px solid var(--line);
   background: #fff;
-  border-radius: 20px;
+  border-radius: 16px;
   padding: 24px 28px;
-  box-shadow: 0 4px 16px rgba(88, 56, 19, 0.0196078431);
+  box-shadow: 0 4px 16px rgba(64, 107, 140, 0.031372549);
   min-width: 0;
 }
 
@@ -221,24 +244,24 @@ dialog {
   display: block;
   text-align: left;
   position: relative;
-  --tone: #849474;
-  --bg: #eef2e9;
+  --tone: #589dc6;
+  --bg: #e8f6ff;
 }
 
 .card:hover {
   transform: translateY(-2px);
   filter: none;
-  box-shadow: 0 5px 16px rgba(88, 56, 19, 0.062745098);
+  box-shadow: 0 5px 16px rgba(64, 107, 140, 0.0862745098);
 }
 
 .costs {
-  --tone: #c79854;
-  --bg: #fbf1df;
+  --tone: #559e9e;
+  --bg: #e8f8f7;
 }
 
 .guests {
-  --tone: #c07970;
-  --bg: #faece8;
+  --tone: #8195c1;
+  --bg: #eff3ff;
 }
 
 .line {
@@ -252,7 +275,7 @@ dialog {
 }
 
 .line > svg {
-  color: #a09689;
+  color: #83a1b6;
 }
 
 i {
@@ -292,7 +315,7 @@ strong small {
   height: 68px;
   background: white;
   font: 23px Georgia;
-  color: #6c805b;
+  color: #316d90;
 }
 
 .bar {
@@ -306,17 +329,17 @@ strong small {
 
 .bar b,
 em {
-  background: var(--tone, #be7669);
+  background: var(--tone, #5a9fc6);
 }
 
 .bar b:nth-child(2),
 em:nth-child(2) {
-  background: #e6bc80;
+  background: #8dcac9;
 }
 
 .bar b:nth-child(3),
 em:nth-child(3) {
-  background: #d9d6cf;
+  background: #d3e4ef;
 }
 
 em {
@@ -371,7 +394,7 @@ aside {
 }
 
 .box {
-  border: 1.5px solid #cfc9be;
+  border: 1.5px solid #adccdf;
   border-radius: 50%;
   width: 21px;
   height: 21px;
@@ -379,18 +402,18 @@ aside {
 }
 
 .done .box {
-  background: #849474;
+  background: #589dc6;
   color: white;
 }
 
 .done span {
   text-decoration: line-through;
-  color: #999;
+  color: #8394a2;
 }
 
 mark {
-  color: #82704a;
-  background: #faf3e5;
+  color: #37678a;
+  background: #eaf6ff;
   font-size: 12px;
   border-radius: 7px;
   padding: 3px 10px;
@@ -399,17 +422,17 @@ mark {
 }
 
 .row:nth-child(3n) mark {
-  color: #68785f;
-  background: #eef3e9;
+  color: #356969;
+  background: #edf8f6;
 }
 
 .row:nth-child(3n+1) mark {
-  color: #a05e52;
-  background: #fbefeb;
+  color: #585f8f;
+  background: #f2f4ff;
 }
 
 .add {
-  color: var(--red);
+  color: var(--accent);
   margin-top: 14px;
   padding-left: 0;
 }
@@ -442,7 +465,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(53, 40, 23, 0.4);
+  background: rgba(23, 54, 77, 0.3333333333);
   backdrop-filter: blur(4px);
 }
 
@@ -455,7 +478,7 @@ input:not([hidden]),
 select {
   display: block;
   width: 100%;
-  border: 1px solid #ded8d0;
+  border: 1px solid #cddfea;
   border-radius: 10px;
   padding: 10px;
   background: white;
@@ -487,7 +510,7 @@ label select {
 }
 
 p {
-  color: #79685a;
+  color: #516e81;
 }
 
 #toast:not(:empty) {
@@ -523,13 +546,13 @@ aside {
 }
 
 .grid button:hover {
-  background: #f6e7e0;
-  color: var(--red);
+  background: #dbf0ff;
+  color: var(--accent);
 }
 
 .today,
 .primary {
-  background: var(--red);
+  background: var(--accent);
   color: white;
 }
 
@@ -538,7 +561,7 @@ aside {
   content: "";
   position: absolute;
   bottom: 1px;
-  background: #c47d69;
+  background: #52a2cf;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -547,7 +570,7 @@ aside {
 .wed:after {
   content: "♥";
   background: none;
-  color: var(--red);
+  color: var(--accent);
   right: 2px;
   top: 0;
   font-size: 10px;
@@ -599,7 +622,7 @@ nav button {
 .hero {
   margin: 16px 0;
   padding: 22px 16px 118px;
-  background: linear-gradient(#fff5e5 6%, rgba(255, 245, 229, 0.9333333333) 40%, transparent 78%), url(lake.jpg) right bottom/auto 70% no-repeat, #fff5e5;
+  background: linear-gradient(#ffffff 6%, rgba(255, 255, 255, 0.9333333333) 40%, transparent 78%), url(ajisai.jpg) right bottom/auto 70% no-repeat, #ffffff;
 }
 
 h1 {
@@ -617,15 +640,15 @@ h1 {
   flex-wrap: wrap;
 }
 .event b {
-  background: rgba(255, 250, 241, 0.8039215686);
-  color: var(--red);
+  background: rgba(239, 249, 255, 0.9254901961);
+  color: var(--accent);
   border-radius: 18px;
   padding: 4px 10px;
   font-weight: 500;
 }
 .event svg {
   width: 16px;
-  color: var(--red);
+  color: var(--accent);
 }
 
 .round {
@@ -640,12 +663,12 @@ h1 {
   margin-bottom: 16px;
 }
 .links button {
-  background: #f5eee5;
+  background: #edf8ff;
   padding: 12px 8px;
   border-radius: 14px;
   font-size: 14px;
   gap: 6px;
-  color: #754e40;
+  color: #325f7c;
 }
 .links button svg:last-child {
   width: 14px;
@@ -696,9 +719,9 @@ h3 {
   font-size: 15px;
   margin: 24px 0 4px;
   padding: 8px 10px;
-  background: #faf6ee;
+  background: #f1f9fe;
   border-radius: 9px;
-  color: #826353;
+  color: #386580;
 }
 
 aside {
@@ -714,7 +737,7 @@ aside {
 
 .item svg {
   width: 14px;
-  color: #aa9e90;
+  color: #85a5bb;
 }
 
 .item small {
@@ -732,13 +755,13 @@ aside {
   gap: 8px;
 }
 .metrics div {
-  background: #fbf6ee;
+  background: #f1f9ff;
   padding: 14px;
   border-radius: 14px;
 }
 .metrics b {
   display: block;
-  color: var(--red);
+  color: var(--accent);
   font-size: 17px;
   overflow-wrap: anywhere;
 }
@@ -766,7 +789,7 @@ select {
   .hero {
     margin: 24px 0;
     padding: 34px 5%;
-    background: linear-gradient(90deg, rgba(255, 247, 234, 0.9294117647) 10%, rgba(255, 247, 234, 0.8078431373) 31%, rgba(255, 247, 234, 0.0941176471) 65%), url(lake.jpg) center 48%/cover;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.9294117647) 10%, rgba(255, 255, 255, 0.8078431373) 31%, rgba(255, 255, 255, 0.0941176471) 65%), url(ajisai.jpg) center 26%/cover;
   }
   h1 {
     font-size: clamp(48px, 5vw, 68px);
@@ -894,17 +917,17 @@ body:has(#gate:not([hidden])) {
   place-items: center;
   min-height: 100svh;
   padding: 20px 14px;
-  background: radial-gradient(ellipse at 70% 15%, #f2e3cf 0%, transparent 55%), #faf7f1;
+  background: radial-gradient(ellipse at 70% 15%, #dceffc 0%, transparent 55%), #f8fcff;
 }
 #gate .invitation {
   width: min(100%, 430px);
-  background: #fffefa;
+  background: #ffffff;
   border-radius: 26px;
   overflow: hidden;
-  box-shadow: 0 20px 65px rgba(117, 77, 49, 0.1019607843);
+  box-shadow: 0 20px 65px rgba(80, 120, 153, 0.0901960784);
 }
 #gate .landscape {
-  background: url(lake.jpg) right center/cover;
+  background: url(ajisai.jpg) right center/cover;
   height: clamp(120px, 23svh, 215px);
 }
 #gate .login-body {
@@ -941,7 +964,7 @@ body:has(#gate:not([hidden])) {
   min-height: 0;
   padding: 0;
   margin: 0;
-  accent-color: var(--red);
+  accent-color: var(--accent);
 }
 #gate .primary {
   margin-top: 6px;
@@ -979,11 +1002,72 @@ body:has(#gate:not([hidden])) {
   align-items: center;
   flex-wrap: wrap;
   font-size: 13px;
-  background: #f4ecdf;
+  background: #eaf6fd;
   padding: 4px 12px;
   gap: 8px;
 }
 .account button {
-  color: var(--red);
+  color: var(--accent);
   text-decoration: underline;
+}
+
+.group-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+.group-tools .group-all {
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.guest-section + .guest-section {
+  margin-top: 12px;
+}
+.guest-section h3 {
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+}
+.guest-section h3 button {
+  width: 100%;
+  padding: 12px 16px;
+  min-height: 52px;
+  background: #edf8ff;
+  border-radius: inherit;
+  gap: 12px;
+  text-align: left;
+}
+.guest-section h3 button:hover {
+  background: #e6f4fe;
+  filter: none;
+}
+.guest-section h3 button span {
+  flex: 1;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.05em;
+}
+.guest-section h3 button small {
+  color: #4b7290;
+  background: white;
+  border-radius: 16px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+.guest-section h3 button svg {
+  width: 16px;
+  transition: transform 180ms ease;
+}
+.guest-section h3 button[aria-expanded=true] svg {
+  transform: rotate(90deg);
+}
+.guest-section .row {
+  padding-inline: 8px;
+}
+.guest-section .row:last-child {
+  border-bottom: 0;
 }

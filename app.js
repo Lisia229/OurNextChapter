@@ -83,13 +83,13 @@ function calendar() {
      );
  }).join(
      "",
- )}</div><small><em></em>待辦事項　<span class="red">♥</span> 登記或婚宴</small></section>`;
+ )}</div><small><em></em>待辦事項　<span class="accent">♥</span> 登記或婚宴</small></section>`;
 }
 const dialog = $("dialog"),
     form = $("dialog form");
 function modal(title, body, submit) {
     form.innerHTML =
-        `<div class="line"><h2>${esc(title)}</h2>${btn("close", icon("close"), "", "關閉")}</div>${body}<div role="alert" class="red"></div>` +
+        `<div class="line"><h2>${esc(title)}</h2>${btn("close", icon("close"), "", "關閉")}</div>${body}<div role="alert" class="warning"></div>` +
         (submit ? '<button class="primary">儲存</button>' : "");
     form.onsubmit = (e) => {
         e.preventDefault();
@@ -155,7 +155,7 @@ function groupPicker(current) {
             ${section("其他現有群組", existing)}
         </select></label>
         <label hidden>自訂親友群組<input name="customGroup" maxlength="500" disabled required></label>
-        <button type="button" class="red" id="customGroupToggle">＋ 自訂群組</button></div>`;
+        <button type="button" class="accent" id="customGroupToggle">＋ 自訂群組</button></div>`;
 }
 const initial = () =>
     window.privatePlan
@@ -404,10 +404,63 @@ function row(p, r) {
               r.done ? "取消完成" : "完成",
           )
         : "";
-    return `<div class="row ${r.done ? "done" : ""}">${check}${btn(action, `<span>${esc(name)}<small>${esc(detail)}</small></span><small class="${p === "tasks" && !r.done && r.date < today() ? "red" : ""}">${esc(end)}</small>${icon("next")}`, "item")}</div>`;
+    return `<div class="row ${r.done ? "done" : ""}">${check}${btn(action, `<span>${esc(name)}<small>${esc(detail)}</small></span><small class="${p === "tasks" && !r.done && r.date < today() ? "warning" : ""}">${esc(end)}</small>${icon("next")}`, "item")}</div>`;
 }
 const rows = (p, list) =>
     list.map((r) => row(p, r)).join("") || "<p>目前沒有項目</p>";
+// Keep disclosure preferences on this device, separate from the shared plan.
+const foldedGroups = new Set();
+const foldedMatches = new Set();
+const folded = () => (query || filter ? foldedMatches : foldedGroups);
+
+function guestSections(result) {
+    const sections = new Map();
+    for (const guest of result) {
+        if (!sections.has(guest.group)) sections.set(guest.group, []);
+        sections.get(guest.group).push(guest);
+    }
+    const allClosed = [...sections.keys()].every((name) => folded().has(name));
+    const bar = `<div class="group-tools"><small>${sections.size} 個群組 · ${result.length} 筆</small>
+        ${btn("fold-all", allClosed ? "全部展開" : "全部收合", "group-all")}</div>`;
+    return (
+        bar +
+        [...sections]
+            .map(([name, members], index) => {
+                const open = !folded().has(name);
+                const id = "guest-list-" + index;
+                return `<section class="guest-section">
+            <h3><button type="button" data-act="fold" data-group="${esc(name)}"
+                aria-expanded="${open}" aria-controls="${id}">
+                <span>${esc(name)}</span><small>${members.length} 筆</small>${icon("next")}
+            </button></h3>
+            <div id="${id}" ${open ? "" : "hidden"}>${rows("guests", members)}</div>
+        </section>`;
+            })
+            .join("")
+    );
+}
+
+function toggleGroups(button) {
+    const controls = [
+        ...document.querySelectorAll(".guest-section [data-act=fold]"),
+    ];
+    const all = button.dataset.act === "fold-all";
+    const isOpen = (control) =>
+        control.getAttribute("aria-expanded") === "true";
+    const expand = all ? !controls.some(isOpen) : !isOpen(button);
+    for (const control of all ? controls : [button]) {
+        const name = control.dataset.group;
+        if (expand) folded().delete(name);
+        else folded().add(name);
+        control.setAttribute("aria-expanded", String(expand));
+        document.getElementById(control.getAttribute("aria-controls")).hidden =
+            !expand;
+    }
+    $(".group-all").textContent = controls.some(isOpen)
+        ? "全部收合"
+        : "全部展開";
+}
+
 function list() {
     const source =
         page === "tasks"
@@ -428,9 +481,9 @@ function list() {
                 .toLowerCase()
                 .includes(query.toLowerCase()),
     );
+    if (page === "guests" && result.length) return guestSections(result);
     const groupBy = {
         tasks: (r) => r.date.slice(0, 7),
-        guests: (r) => r.group,
         vendors: (r) => r.category,
     }[page];
     if (!groupBy || !result.length) return rows(page, result);
@@ -461,7 +514,7 @@ function metrics(items) {
     );
 }
 function overview(s) {
-    const edit = btn("settings", icon("edit") + "調整設定", "red");
+    const edit = btn("settings", icon("edit") + "調整設定", "accent");
     switch (page) {
         case "costs":
             return (
@@ -489,12 +542,12 @@ function overview(s) {
                     ["試算桌數", s.tableCount + " 桌"],
                 ]) +
                 `<p>${new Set(data.guests.map((g) => g.group)).size} 個親友群組 · ${data.guests.length} 筆資料 · ${data.guests.filter((g) => g.status === "待核對").length} 筆待核對。試算含已確認、待回覆與其攜伴、小孩，每桌 ${data.seats} 人。另列的親友請勿重複填入攜伴。詢價可先抓 ${esc(data.inquiry)}。</p>` +
-                go("tables", icon("tables") + "安排實際桌次", "red") +
+                go("tables", icon("tables") + "安排實際桌次", "accent") +
                 edit
             );
         case "tables":
             return (
-                go("guests", "← 賓客名單", "red") +
+                go("guests", "← 賓客名單", "accent") +
                 "<p>群組與桌次分開管理。點選下方未排桌賓客，或從名單指派座位。</p>"
             );
         case "dates":
@@ -516,7 +569,7 @@ function overview(s) {
             );
         case "docs":
             if (!data.registration || !data.booking)
-                return edit + go("offices", "戶政所候選 →", "red");
+                return edit + go("offices", "戶政所候選 →", "accent");
             return (
                 "<p>預計 " +
                 pretty(data.registration) +
@@ -528,12 +581,12 @@ function overview(s) {
                 "</p><p>預計 " +
                 data.booking.replace("T", " ") +
                 "（台灣時間）嘗試預約。屆時請重新確認官方規則與應備文件。</p>" +
-                btn("ics", "下載預約提醒", "red") +
+                btn("ics", "下載預約提醒", "accent") +
                 edit +
-                go("offices", "戶政所候選 →", "red")
+                go("offices", "戶政所候選 →", "accent")
             );
         case "offices":
-            return go("docs", "← 登記準備", "red");
+            return go("docs", "← 登記準備", "accent");
         case "tasks":
             return "<p>依截止月份排列，可點項目調整建議日期與負責人。</p>";
     }
@@ -590,14 +643,14 @@ function render() {
             ? hero() +
               (!data.registration
                   ? "<p>首次使用請先" +
-                    btn("import", "還原備份", "red") +
+                    btn("import", "還原備份", "accent") +
                     "或" +
-                    btn("settings", "設定婚禮", "red") +
+                    btn("settings", "設定婚禮", "accent") +
                     "</p>"
                   : "") +
               shortcuts() +
               `<div class="stats">${s.cards}</div>
- <div class="columns"><section class="panel"><div class="line"><h2>近期待辦</h2>${go("tasks", "查看全部 " + icon("arrow"), "red")}</div>
+ <div class="columns"><section class="panel"><div class="line"><h2>近期待辦</h2>${go("tasks", "查看全部 " + icon("arrow"), "accent")}</div>
  ${rows(
      "tasks",
      sorted()
@@ -613,8 +666,8 @@ function render() {
         ($("#workspace")
             ? "兩人共用 · 備份含私人資料，請妥善保管。"
             : "僅儲存於此瀏覽器，換裝置前請備份。") +
-        btn("export", "匯出完整備份", "red") +
-        btn("import", "還原備份", "red") +
+        btn("export", "匯出完整備份", "accent") +
+        btn("import", "還原備份", "accent") +
         "</footer>";
 }
 function validate(d) {
@@ -739,11 +792,11 @@ function edit(p, i, date) {
         .join("");
     const extra = settings
         ? "<div>" +
-          btn("export", "匯出完整備份", "red") +
-          btn("import", "還原備份", "red") +
+          btn("export", "匯出完整備份", "accent") +
+          btn("import", "還原備份", "accent") +
           "</div>"
         : old
-          ? btn("delete:" + p + ":" + i, "刪除" + types[p], "red")
+          ? btn("delete:" + p + ":" + i, "刪除" + types[p], "accent")
           : "";
     modal(
         settings ? "婚禮設定" : (old ? "編輯" : "新增") + types[p],
@@ -859,6 +912,10 @@ document.addEventListener("click", (e) => {
         return;
     }
     switch (cmd) {
+        case "fold":
+        case "fold-all":
+            toggleGroups(e.target.closest("button"));
+            break;
         case "go":
             page = p;
             query = filter = "";
@@ -968,6 +1025,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("input", (e) => {
     if (["search", "filter"].includes(e.target.id)) {
+        foldedMatches.clear();
         query = $("#search").value;
         filter = $("#filter")?.value || "";
         $("#list").innerHTML = list();

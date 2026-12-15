@@ -17,12 +17,12 @@ aside {
     height: 36px;
 }
 .grid button:hover {
-    background: #f6e7e0;
-    color: var(--red);
+    background: #dbf0ff;
+    color: var(--accent);
 }
 .today,
 .primary {
-    background: var(--red);
+    background: var(--accent);
     color: white;
 }
 .dot:after,
@@ -30,7 +30,7 @@ aside {
     content: "";
     position: absolute;
     bottom: 1px;
-    background: #c47d69;
+    background: #52a2cf;
     width: 5px;
     height: 5px;
     border-radius: 50%;
@@ -38,7 +38,7 @@ aside {
 .wed:after {
     content: "♥";
     background: none;
-    color: var(--red);
+    color: var(--accent);
     right: 2px;
     top: 0;
     font-size: 10px;

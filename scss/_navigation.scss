@@ -1,5 +1,5 @@
 header {
-    background: #fffefa;
+    background: #ffffff;
     border-bottom: 1px solid var(--line);
 }
 #top,
@@ -22,9 +22,9 @@ aside,
     font:
         25px Georgia,
         serif;
-    letter-spacing: -0.8px;
+    letter-spacing: -0.02em;
     padding: 0;
-    color: #733d35;
+    color: #295a79;
     gap: 12px;
 }
 .brand svg {
@@ -39,12 +39,12 @@ nav {
 }
 nav button {
     height: 100%;
-    color: #716960;
+    color: #516d80;
     border-bottom: 3px solid transparent;
     padding: 3px 4px 0;
 }
 .active {
-    color: var(--red);
+    color: var(--accent);
     border-color: currentColor;
     font-weight: 600;
 }
@@ -58,8 +58,8 @@ i,
     place-items: center;
 }
 .avatar {
-    background: #f2e1da;
-    color: #85493f;
+    background: #e6f4fc;
+    color: #376c92;
     font: italic 14px Georgia;
     width: 44px;
     height: 44px;

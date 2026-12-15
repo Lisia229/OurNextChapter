@@ -35,23 +35,23 @@ aside {
     min-width: 0;
 }
 .box {
-    border: 1.5px solid #cfc9be;
+    border: 1.5px solid #adccdf;
     border-radius: 50%;
     width: 21px;
     height: 21px;
     padding: 0;
 }
 .done .box {
-    background: #849474;
+    background: #589dc6;
     color: white;
 }
 .done span {
     text-decoration: line-through;
-    color: #999;
+    color: #8394a2;
 }
 mark {
-    color: #82704a;
-    background: #faf3e5;
+    color: #37678a;
+    background: #eaf6ff;
     font-size: 12px;
     border-radius: 7px;
     padding: 3px 10px;
@@ -59,15 +59,15 @@ mark {
     overflow-wrap: anywhere;
 }
 .row:nth-child(3n) mark {
-    color: #68785f;
-    background: #eef3e9;
+    color: #356969;
+    background: #edf8f6;
 }
 .row:nth-child(3n + 1) mark {
-    color: #a05e52;
-    background: #fbefeb;
+    color: #585f8f;
+    background: #f2f4ff;
 }
 .add {
-    color: var(--red);
+    color: var(--accent);
     margin-top: 14px;
     padding-left: 0;
 }
@@ -93,7 +93,7 @@ dialog {
     color: inherit;
 }
 dialog::backdrop {
-    background: #35281766;
+    background: #17364d55;
     backdrop-filter: blur(4px);
 }
 form {
@@ -104,7 +104,7 @@ input:not([hidden]),
 select {
     display: block;
     width: 100%;
-    border: 1px solid #ded8d0;
+    border: 1px solid #cddfea;
     border-radius: 10px;
     padding: 10px;
     background: white;
@@ -130,7 +130,7 @@ label select {
     max-width: 120px;
 }
 p {
-    color: #79685a;
+    color: #516e81;
 }
 #toast:not(:empty) {
     position: fixed;

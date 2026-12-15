@@ -14,30 +14,30 @@
 dialog {
     border: 1px solid var(--line);
     background: #fff;
-    border-radius: 20px;
+    border-radius: 16px;
     padding: 24px 28px;
-    box-shadow: 0 4px 16px #58381305;
+    box-shadow: 0 4px 16px #406b8c08;
     min-width: 0;
 }
 .card {
     display: block;
     text-align: left;
     position: relative;
-    --tone: #849474;
-    --bg: #eef2e9;
+    --tone: #589dc6;
+    --bg: #e8f6ff;
 }
 .card:hover {
     transform: translateY(-2px);
     filter: none;
-    box-shadow: 0 5px 16px #58381310;
+    box-shadow: 0 5px 16px #406b8c16;
 }
 .costs {
-    --tone: #c79854;
-    --bg: #fbf1df;
+    --tone: #559e9e;
+    --bg: #e8f8f7;
 }
 .guests {
-    --tone: #c07970;
-    --bg: #faece8;
+    --tone: #8195c1;
+    --bg: #eff3ff;
 }
 .line {
     gap: 11px;
@@ -48,7 +48,7 @@ dialog {
     margin-left: auto;
 }
 .line > svg {
-    color: #a09689;
+    color: #83a1b6;
 }
 i {
     width: 36px;
@@ -84,7 +84,7 @@ strong small {
     height: 68px;
     background: white;
     font: 23px Georgia;
-    color: #6c805b;
+    color: #316d90;
 }
 .bar {
     display: flex;
@@ -96,15 +96,15 @@ strong small {
 }
 .bar b,
 em {
-    background: var(--tone, #be7669);
+    background: var(--tone, #5a9fc6);
 }
 .bar b:nth-child(2),
 em:nth-child(2) {
-    background: #e6bc80;
+    background: #8dcac9;
 }
 .bar b:nth-child(3),
 em:nth-child(3) {
-    background: #d9d6cf;
+    background: #d3e4ef;
 }
 em {
     display: inline-block;

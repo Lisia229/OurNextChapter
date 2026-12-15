@@ -10,17 +10,17 @@ body:has(#gate:not([hidden])) {
     min-height: 100svh;
     padding: 20px 14px;
     background:
-        radial-gradient(ellipse at 70% 15%, #f2e3cf 0%, transparent 55%),
-        #faf7f1;
+        radial-gradient(ellipse at 70% 15%, #dceffc 0%, transparent 55%),
+        #f8fcff;
     .invitation {
         width: min(100%, 430px);
-        background: #fffefa;
+        background: #ffffff;
         border-radius: 26px;
         overflow: hidden;
-        box-shadow: 0 20px 65px #754d311a;
+        box-shadow: 0 20px 65px #50789917;
     }
     .landscape {
-        background: url(lake.jpg) right center/cover;
+        background: url(ajisai.jpg) right center/cover;
         height: clamp(120px, 23svh, 215px);
     }
     .login-body {
@@ -56,7 +56,7 @@ body:has(#gate:not([hidden])) {
             min-height: 0;
             padding: 0;
             margin: 0;
-            accent-color: var(--red);
+            accent-color: var(--accent);
         }
     }
     .primary {
@@ -95,11 +95,11 @@ body:has(#gate:not([hidden])) {
     align-items: center;
     flex-wrap: wrap;
     font-size: 13px;
-    background: #f4ecdf;
+    background: #eaf6fd;
     padding: 4px 12px;
     gap: 8px;
     button {
-        color: var(--red);
+        color: var(--accent);
         text-decoration: underline;
     }
 }
